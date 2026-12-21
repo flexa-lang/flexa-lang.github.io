@@ -1,144 +1,68 @@
 # Error Handling
 
-Error handling is a critical aspect of writing robust and reliable programs. Flexa provides mechanisms to handle errors and exceptions gracefully using `try-catch` blocks and the `throw` statement. In this section, we'll explore how to use these features effectively.
+In Flexa v3, exceptions are **classes** provided by the automatically imported prelude (`flx.prelude`), with typed `try` / `catch` dispatch and `throw`.
 
 ---
 
-## Try-Catch Blocks
+## Prelude Exception Hierarchy
 
-The `try-catch` block allows you to handle exceptions that may occur during the execution of your code. If an exception is thrown in the `try` block, the corresponding `catch` block will execute.
+No `using` statement is required for the built-in exception classes:
 
-### Syntax
+- **`Exception(message: string = "", code: int = 0)`** — base exception class with public fields `message` and `code`. All VM runtime errors are thrown as `Exception`.
+- **`IndexError`** (extends `Exception`) — thrown by standard library collections for out-of-bounds indices or empty-collection access.
+- **`KeyError`** (extends `Exception`) — thrown by `Dictionary` and `Hashtable` when a key is not found.
+- **`ValueError`** (extends `Exception`) — thrown for invalid values (e.g., `sqrt(-1.0)`, invalid FML syntax, `Dictionary.parse_struct` on a non-struct).
+
+You can define your own exception subclasses by extending `Exception` or any of its subclasses.
+
+---
+
+## `try` / `catch` by Type
+
+A `try` block may have one or more `catch` blocks, tested **in order**. If no `catch` matches, the exception is automatically rethrown with its original stack trace:
+
 ```flexa
+using flx.std.math;
+
 try {
-  // Code that may throw an exception
-} catch (error) {
-  // Code to handle the exception
+  println(sqrt(-4.0));
+} catch (e: ValueError) {
+  println("Value error: ", e.message);
+} catch (e: Exception) {
+  println("Other error: ", e.message, " (code=", e.code, ")");
 }
 ```
 
-- `try`: The block of code where exceptions are monitored.
-- `catch`: The block of code that handles the exception. The `error` variable holds the exception object.
-
-### Example
-```flexa
-using flx.std.types;
-
-try {
-  var result = 10 / 0; // This will throw a division by zero error
-} catch (error: flx::Exception) {
-  println("An error occurred: " + error);
-}
-```
+Other supported `catch` forms:
+- **Untyped catch**: `catch (e)` catches any `Exception`.
+- **Unpacked catch**: `catch ([message, code])` unpacks the `message` and `code` fields.
+- **Ignore error**: `catch (...)` catches and discards the exception.
 
 ---
 
 ## Throwing Exceptions
 
-You can throw exceptions using the `throw` statement. This is useful for signaling errors or invalid states in your program.
+`throw` accepts an `Exception` (or subclass) instance, or a plain `string` (automatically wrapped in an `Exception`):
 
-### Syntax
 ```flexa
-throw expression;
-```
-
-- `expression`: The exception object or value to throw.
-
-### Example
-```flexa
-using flx.std.types;
-
-include namespace flx;
-
-fun divide(a: int, b: int): int {
-    if (b == 0) {
-      throw std::Exception{error="Division by zero is not allowed.", code=1};
+class ValidationError extends ValueError {
+  public {
+    init(msg: string) {
+      super.init(msg, 400);
     }
-    return a / b;
+  }
 }
 
-try {
-  var result = divide(10, 0);
-} catch (ex) {
-  println("Error: " + ex.error); // Prints "Error: Division by zero is not allowed."
+fun check_positive(n: int) {
+  if (n <= 0) {
+    throw ValidationError("number must be positive");
+  }
 }
-```
 
-Bare strings can be used to throw exceptions too:
-
-```flexa
-throw "Generating a default exception.";
+// Throwing a plain string creates Exception("something went wrong", 0)
+// throw "something went wrong";
 ```
 
 ---
 
-## Unpacking Exceptions
-
-You can unpack exceptions into variables to access specific properties or details.
-
-### Example
-```flexa
-try {
-  throw Exception{error="An error occurred", code=500};
-} catch ([error, code]) {
-  println("Error Code: " + code); // Prints "Error Code: 500"
-  println("Error Message: " + error); // Prints "Error Message: An error occurred"
-}
-```
-
----
-
-## Ignoring Errors
-
-If you want to ignore errors, you can use `...` in the `catch` block. This is useful when you don't need to handle the error explicitly.
-
-### Example
-```flexa
-try {
-  var result = 10 / 0;
-} catch (...) {
-  println("An error occurred, but it was ignored.");
-}
-```
-
----
-
-## Best Practices
-
-1. **Handle Errors Gracefully**: Always handle exceptions to prevent your program from crashing unexpectedly.
-   ```flexa
-   try {
-     risky_operation();
-   } catch ([error, code]) {
-     println("Operation failed: " + error);
-   }
-   ```
-
-2. **Avoid Empty Catch Blocks**: Avoid catching exceptions without handling them, as this can hide bugs.
-   ```flexa
-   // Bad practice
-   try {
-      risky_operation();
-   } catch (...) {
-     // Do nothing
-   }
-   ```
-
-3. **Log Errors**: Log errors for debugging and monitoring purposes.
-   ```flexa
-   try {
-     risky_operation();
-   } catch (var error) {
-     log_error(error);
-   }
-   ```
-
----
-
-## What's Next?
-
-Now that you understand how to handle errors in Flexa, it's time to explore the **built-in libraries** that come with the language. Head over to the [Built-in Libraries](built-in-libraries) section to learn more.
-
----
-
-[← Back to Data Structures](data-structures) | [Next: Built-in Libraries →](built-in-libraries)
+[← Back to Objects (Classes & Interfaces)](objects) | [Next: Built-in Libraries →](built-in-libraries)

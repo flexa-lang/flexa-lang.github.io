@@ -1,150 +1,87 @@
 # Built-in Libraries
 
-Flexa comes with a rich set of built-in libraries that provide essential functionality for common tasks such as file handling, networking, data manipulation, and more. These libraries are designed to make your development process faster and more efficient. In this section, we'll explore the available libraries and how to use them.
+Flexa v3 ships with native core modules (`flx.core.*`) and a standard library written in Flexa (`flx.std.*`), plus the automatically imported `flx.prelude`.
 
 ---
 
-## Overview of Built-in Libraries
+## Core Modules (`flx.core.*`)
 
-Here is a list of the main built-in libraries in Flexa:
-
-1. **flx.core.console**: Provides functions for console control.
-2. **flx.core.datetime**: Offers utilities for working with dates and times.
-3. **flx.core.files**: Handles file operations like reading, writing, and managing files.
-4. **flx.core.graphics**: Supports basic graphics operations (e.g., drawing shapes, rendering images).
-5. **flx.core.HTTP**: Enables HTTP communication for web requests and APIs.
-6. **flx.core.input**: Manages user input from devices like keyboards and mice.
-7. **flx.core.sound**: Provides functionality for playing and manipulating audio.
-8. **flx.std.collections.collection**: Implements common collection types (e.g., lists, sets).
-9. **flx.std.collections.dictionary**: Supports key-value pair data structures.
-10. **flx.std.collections.hashtable**: Implements hash tables for efficient data storage and retrieval.
-11. **flx.std.collections.list**: Provides dynamic arrays and list operations.
-12. **flx.std.collections.queue**: Implements queue data structures (FIFO).
-13. **flx.std.collections.stack**: Implements stack data structures (LIFO).
-14. **flx.std.DSL.FML**: Provides FML (Flexa Markup Language) parsing and serialization.
-15. **flx.std.DSL.JSON**: Provides JSON parsing and serialization.
-16. **flx.std.DSL.XML**: Provides XML parsing and serialization.
-17. **flx.std.DSL.YAML**: Provides YAML parsing and serialization.
-18. **flx.std.DSL.CSV**: Provides CSV parsing and serialization.
-19. **flx.std.arrays**: Offers advanced array manipulation functions.
-20. **flx.std.math**: Provides mathematical functions and constants.
-21. **flx.std.print**: Enhances printing capabilities with formatting options.
-22. **flx.std.random**: Implements random number generation and randomization utilities.
-23. **flx.std.stopwatch**: Measures elapsed time for performance tracking.
-24. **flx.std.strings**: Provides advanced string manipulation functions.
-25. **flx.std.types**: Contais some useful struct types.
-26. **flx.std.testing**: Offers tools for writing and running tests.
-27. **flx.std.utils**: Includes miscellaneous utility functions.
+- **`flx.core.console`**: Console control, colors, `readch()`, and `err(text)` (writes to stderr).
+- **`flx.core.datetime`**: Timestamps, `clock()`, `DateTime`, and formatting (`format_date_time`).
+- **`flx.core.files`**: File and directory I/O (`open`, `read`, `write`, `close`, `list_dir`, `is_dir`, `get_cwd`, `join_path`).
+- **`flx.core.gc`**: Garbage collector control and diagnostics.
+- **`flx.core.graphics`**: 2D windowing, drawing primitives, fonts, and images (Win32).
+- **`flx.core.HTTP`**: HTTP client requests (`request`, `HttpConfig`, `HttpResponse`).
+- **`flx.core.input`**: Keyboard and mouse input utilities.
+- **`flx.core.os`**: Operating system environment and working directory utilities.
+- **`flx.core.sound`**: Audio playback utilities (Win32).
+- **`flx.core.sys`**: Process arguments (`argv`), `system(cmd)`, and `sleep(ms)`.
 
 ---
 
-## Using Built-in Libraries
+## Standard Library (`flx.std.*`)
 
-To use a built-in library, you need to import it using the `using` keyword.
+### Collections (Classes implementing `Iterable`)
+- **`flx.std.collections.collection`**: Base doubly linked list `Collection` (`len`, `is_empty`, `clear`, `contains`, `index_of`, `to_array`, `iterator`).
+- **`flx.std.collections.list`**: `List` (extends `Collection`: `append`, `append_at`, `remove`, `remove_at`, `get`, `get_at`, `set_at`, `copy`).
+- **`flx.std.collections.stack`**: `Stack` (extends `Collection`: `push`, `pop`, `peek`, `copy`).
+- **`flx.std.collections.queue`**: `Queue` (extends `Collection`: `enqueue`, `dequeue`, `front`, `back`, `copy`).
+- **`flx.std.collections.dictionary`**: `Dictionary` — insertion-ordered hash map for keys of any type (`emplace`, `find`, `erase`, `contains`, `keys`, `to_array`, `len`, `is_empty`, `clear`, `copy`, static `Dictionary.parse_struct(s)`). Iterates as `KeyValue` (`key`, `value`) in insertion order.
+- **`flx.std.collections.hashtable`**: `Hashtable` — string-keyed hash table (`put`, `get`, `delete`, `contains`, `len`, `is_empty`, `clear`, `copy`).
 
-### Syntax
-```flexa
-using library_name;
-```
+### DSLs
+- **`flx.std.DSL.JSON`**: `json_stringify` (walks `Dictionary` in insertion order).
+- **`flx.std.DSL.XML`**: `xml_stringify`.
+- **`flx.std.DSL.YAML`**: `yaml_stringify`.
+- **`flx.std.DSL.FML`**: `fml_parse` (throws `ValueError` on invalid syntax) and `fml_stringify`.
 
-### Example
-```flexa
-using flx.std.math;
-
-println("The value of PI is: ", PI);
-```
+### Utilities
+- **`flx.std.arrays`**: `slice`, `append`, `append_at`, `remove`, `remove_at`, `contains`, `sort`, `reverse`, etc.
+- **`flx.std.chars`**: `is_letter`, `is_digit`, `is_alphanum`.
+- **`flx.std.math`**: Constants (`PI`, `TAU`, `E`, `MAX_VALUE`) and functions (`sqrt`, `pow`, `abs`, `round`, `clamp`, `min`, `max`, `normalize`, `denormalize`, `hash`). `sqrt` throws `ValueError` for negative numbers.
+- **`flx.std.print`**: Formatted printing helpers (`printf`, `printfln`, etc.).
+- **`flx.std.random`**: `randomize`, `randf`, `randi`, `randf_range`, `randi_range`.
+- **`flx.std.stopwatch`**: `StopWatch` class (`start()`, `stop()`, `elapsed()`, `print_elapsed()`).
+- **`flx.std.strings`**: `substr`, `split`, `replace`, `trim`, `to_upper`, `to_lower`, `starts_with`, `ends_with`, etc.
+- **`flx.std.testing`**: Test suite helpers (`start_test`, `end_test`, assertions).
+- **`flx.std.types`**: `KeyValue` class and `Pair`, `Point`, `Size` structs.
 
 ---
 
-## Examples of Common Libraries
+## Examples
 
-### 1. **flx.core.console**
-This library provides functions for interacting with the console.
-
+### Collections (`List` & `Dictionary`)
 ```flexa
-using flx.core.console;
+using flx.std.collections.list;
+using flx.std.collections.dictionary;
 
-// Check if console is visible (it's always starts visible)
-if (not is_console_visible()) {
-  show_console(true) // If it's not, we set visible
+var items = List();
+items.append("a");
+items.append("b");
+foreach (var item in items) {
+  println(item);
 }
 
-// Sets background and foreground color
-set_console_color(CL_WHITE, CL_LIGHT_BLUE);
-
-println("This is a colored console!");
+var dict = Dictionary();
+dict.emplace("first", 1);
+dict.emplace("second", 2);
+foreach (var [key, value] in dict) {
+  println(key, "=", value);
+}
 ```
 
-### 2. **flx.core.files**
-This library handles file operations.
-
+### `StopWatch` and `math`
 ```flexa
-using flx.core.files;
-
-var f = open("example.txt", MODE_READ);  // Open a file in read mode
-var content = read(f);                   // Reads the contents of a file
-var fw = open("output.txt", MODE_WRITE); // Open a file in write mode
-write(fw, content);                      // Writes content to a file
-```
-
-### 3. **flx.core.HTTP**
-This library enables HTTP communication.
-
-```flexa
-using flx.core.HTTP;
-
-include namespace flx;
-
-// Sends an HTTP GET request to https://api.example.com/data
-var response: HttpResponse = request(HttpRequest {
-  hostname="api.example.com"
-  path="data",
-  method=GET
-});
-println(response.data);
-```
-
-### 4. **flx.std.math**
-This library provides mathematical functions and constants.
-
-```flexa
+using flx.std.stopwatch;
 using flx.std.math;
 
-println("Square root of 16: ", sqrt(16));
-println("Value of PI: ", PI);
-```
-
-### 5. **flx.std.strings**
-This library offers advanced string manipulation.
-
-```flexa
-using flx.std.strings;
-
-var str = "Hello, Flexa!";
-println("Uppercase: " + to_upper(str));
-println("Lowercase: " + to_lower(str));
+var sw = StopWatch();
+sw.start();
+println("sqrt(16) = ", sqrt(16.0));
+sw.stop();
+println("elapsed: ", sw.elapsed(), " ms");
 ```
 
 ---
 
-## Best Practices
-
-1. **Import Only What You Need**: Import only the libraries you need to keep your code clean and efficient.
-   ```flexa
-   using flx.core.console; // Good
-   using flx.core.*;       // Avoid (imports everything, which may be unnecessary)
-   ```
-
-2. **Explore Library Documentation**: Each library has its own documentation. Refer to it for detailed usage instructions.
-
-3. **Use Libraries to Avoid Reinventing the Wheel**: Leverage built-in libraries to save time and effort.
-
----
-
-## What's Next?
-
-Now that you're familiar with the built-in libraries, it's time to explore the **built-in functions** provided by Flexa. Head over to the [Built-in Functions](built-in-functions) section to learn more.
-
----
-
-[← Back to Error Handling](error-handling) | [Next: Built-in Functions →](built-in-functions)
+[← Back to Error Handling](error-handling) | [Next: Built-in Functions & Prelude →](built-in-functions)

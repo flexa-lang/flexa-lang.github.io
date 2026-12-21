@@ -16,21 +16,8 @@ Primitive types are the basic building blocks of Flexa programs. They include:
      var is_inactive: bool = false;
      ```
 
-### 2. **Byte (`byte`)**
-   - Represents 8 bit data, from 0 to 255 or characters (eg. `'A'`).
-   - Example:
-     ```flexa
-     var grade: byte = 'A';
-     var b: byte = 255;
-     var bo: byte = 0o377;
-     var bx: byte = 0xFF;
-     var bb: byte = 0b11111111;
-     var bd: byte = 0d255;
-     var bytes: byte[10] = [0, 1, 2, 4, 8, 16, 32, 64, 128, 255];
-     ```
-
-### 3. **Integer (`int`)**
-   - Represents whole numbers (e.g., `42`, `-7`), with no max size.
+### 2. **Integer (`int`)**
+   - Represents whole numbers (e.g., `42`, `-7`).
    - Example:
      ```flexa
      var age: int = 25;
@@ -41,7 +28,7 @@ Primitive types are the basic building blocks of Flexa programs. They include:
      var id: int = 0d25;
      ```
 
-### 4. **Floating-Point (`float`)**
+### 3. **Floating-Point (`float`)**
    - Represents decimal (64 bits precision) numbers (e.g., `3.14`, `-0.001`).
    - Example:
      ```flexa
@@ -54,16 +41,18 @@ Primitive types are the basic building blocks of Flexa programs. They include:
      var ep1 = 10e+1;
      ```
 
+### 4. **Character (`char`)**
+   - Represents a single Unicode character (e.g., `'a'`, `'😊'`).
+   - Example:
+     ```flexa
+     var grade: char = 'A';
+     ```
+
 ### 5. **String (`string`)**
    - Represents a sequence of characters (e.g., `"Hello, Flexa!"`).
    - Example:
      ```flexa
      var message: string = "Welcome to Flexa!";
-	 var multiline_string = `
-	 This is a multiline string!
-	 We can also have interpolated expressions by using \${}.
-	 So we can say: ${message}
-	 `;
      ```
 
 ---
@@ -73,29 +62,11 @@ Primitive types are the basic building blocks of Flexa programs. They include:
 Composite types are used to group multiple values together. They include:
 
 ### 1. **Arrays**
-   - Represents a fast size fixed collection of elements.
-   - Example:
-     ```flexa
-     var size: int = int(read("Array size: "));
-     var numbers: int[size];
-     var matrix: int[3][3];
-     ```
-
-### 1. **Lits**
    - Represents a collection of elements of the same type.
    - Example:
      ```flexa
-     var numbers: list = [1, 2, 3, 4, 5];
-     var matrix: list = [[1, 2, 3], [1, 2, 3], [1, 2, 3]];
-     ```
-     ```
-
-### 1. **Dictionaries**
-   - Represents a collection of elements of the same type.
-   - Example:
-     ```flexa
-     var foo: dict = {foo: "bar"};
-     var bar: list = {% raw %}{"fux":{foo: "bar"}, qux:{foo: "bar"}}{% endraw %};
+     var numbers: int[] = {1, 2, 3, 4, 5};
+     var matrix: int[3][3] = {% raw %}{{1, 2, 3}, {1, 2, 3}, {1, 2, 3}}{% endraw %};
      ```
 
 ### 2. **Structs**
@@ -118,13 +89,16 @@ Composite types are used to group multiple values together. They include:
      class Car {
        var name: string;
        var model: string;
+	   
        init(name, model) {
         self.name = name;
         self.model = model;
        }
+
        fun drive() {
-        return "driving";
+        return true;
        }
+
      };
 
      var car: Car = Car("Gurgel", "Itaipu");

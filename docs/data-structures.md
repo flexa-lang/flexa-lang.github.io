@@ -1,245 +1,87 @@
 # Data Structures
 
-Data structures allow you to organize and store data efficiently. Flexa provides built-in support for arrays and structs, which are essential for managing collections of data and creating custom types. In this section, we'll explore how to use these data structures effectively.
+Flexa provides built-in **arrays**, **structs**, and **enums**, in addition to **classes** and **interfaces** (covered in [Objects](objects)).
 
 ---
 
 ## Arrays
 
-Arrays are collections of elements of the same type. They are useful for storing and manipulating sequences of data.
-
-### Declaring Arrays
-
-Arrays are declared using the following syntax:
-
-```flexa
-var array_name: type[] = {element1, element2, ...};
-```
-
-- `array_name`: The name of the array.
-- `type`: The type of elements in the array.
-- `element1`, `element2`, ...: The initial elements of the array.
-
-#### Example
+Arrays store ordered elements indexed from `0`:
 
 ```flexa
 var numbers: int[] = {1, 2, 3, 4, 5};
-var names: string[] = {"Alice", "Bob", "Charlie"};
+var matrix: int[2][2] = {% raw %}{{1, 2}, {3, 4}}{% endraw %};
 ```
 
-### Declaring Array Size
+### Fixed-Size Initialization
+| Syntax | Result |
+| --- | --- |
+| `var a: int[5];` | 5 elements initialized to `null` |
+| `var a: int[5] = {};` | 5 elements initialized to `null` |
+| `var a: int[5] = {0};` | 5 elements initialized to `0` |
+| `var a: int[3] = {1, 2, 3};` | Explicit elements (more elements than size is an error) |
 
-Arrays can be defined with a fixed size using the following syntax:
-
-```flexa
-var numbers: int[5] = {1, 2, 3, 4, 5};
-var names: string[3] = {"Alice", "Bob", "Charlie"};
-```
-
-### Initializing Fixed-Size Arrays
-
-When an array has a fixed size (e.g. `int[10]`), you can initialize it in different ways:
-
-| Syntax                          | Description                                            |
-| ------------------------------- | ------------------------------------------------------ |
-| `var arr: int[10];`             | Declares an array with 10 elements (all uninitialized) |
-| `var arr: int[10] = {};`        | Initializes all positions with `null`                  |
-| `var arr: int[10] = {0};`       | Initializes all positions with the value `0`           |
-| `var arr: int[10] = {1,2,...};` | Initializes with explicit values per index             |
-
-#### Example
-
-```flexa
-var empty: int[5] = {};       // All values are null
-var zeros: int[5] = {0};      // All values are 0
-var data: int[5] = {1,2,3,4,5}; // Explicit initialization
-```
-
-### Accessing Array Elements
-
-Array elements are accessed using their index (starting from 0):
-
-```flexa
-var first_number = numbers[0]; // first_number = 1
-var second_name = names[1];    // second_name = "Bob"
-```
-
-### Modifying Array Elements
-
-You can modify array elements by assigning new values to specific indices:
-
-```flexa
-numbers[0] = 10; // numbers = {10, 2, 3, 4, 5}
-```
-
-### Array Length
-
-The length of an array can be obtained using the `len` function:
-
-```flexa
-var count = len(numbers); // count = 5
-```
-
-### Iterating Over Arrays
-
-You can use a `foreach` loop to iterate over the elements of an array:
-
-```flexa
-foreach (var num in numbers) {
-  println("Number: " + num);
-}
-```
+Arrays support `len(arr)`, indexing `arr[i]`, concatenation with `+`, membership with `in`, and `foreach`.
 
 ---
 
 ## Structs
 
-Structs are user-defined types that group related data together. They are useful for creating complex data structures.
+Structs group named fields together. Fields preserve **declaration order** when iterated with `foreach` or formatted with `string(s)`.
 
-### Declaring Structs
-Structs are declared using the `struct` keyword, followed by the struct name and a block of fields.
-
-```flexa
-struct StructName {
-  var field1: type;
-  var field2: type;
-  ...
-}
-```
-
-- `StructName`: The name of the struct.
-- `field1`, `field2`, ...: The fields (variables) of the struct.
-
-#### Example
 ```flexa
 struct Person {
+  const id: int;
   var name: string;
   var age: int;
 }
 ```
 
-### Creating Struct Instances
-You can create instances of a struct using the struct name followed by a block of field assignments.
-
+### Named and Positional Construction
 ```flexa
-var person: Person = Person{name="Alice", age=30};
+var a = Person{id = 1, name = "Alice", age = 30}; // Named
+var b = Person{2, "Bob", 25};                     // Positional (declaration order)
 ```
+(Mixing named and positional arguments in the same constructor is a compile-time error.)
 
-### Accessing Struct Fields
-Struct fields are accessed using the dot (`.`) operator.
-
+### Unpacking and Iteration
 ```flexa
-println(person.name); // Prints "Alice"
-println(person.age);  // Prints 30
-```
+var [id, name, age] = a;
+println(id, " ", name, " ", age);
 
-### Modifying Struct Fields
-You can modify struct fields by assigning new values.
-
-```flexa
-person.age = 31; // person.age is now 31
-```
-
-### Nested Structs
-Structs can contain other structs as fields.
-
-```flexa
-struct Address {
-  var street: string;
-  var city: string;
-}
-
-struct Employee {
-  var name: string;
-  var address: Address;
-}
-
-var employee: Employee = Employee{
-  name="Bob",
-  address=Address{street="123 Main St", city="Springfield"}
-}
-```
-
-Aqui está a seção atualizada com a nova informação sobre *unpacking* de variáveis `struct` em Flexa:
-
-### Unpacking Struct Variables
-
-In Flexa, variables of type `struct` can be *unpacked* directly into multiple variables using square brackets. This allows you to extract fields from a struct instance in a single line.
-
-#### Syntax
-
-```flexa
-var [field1, field2, ...] = struct_variable;
-```
-
-Each variable on the left-hand side corresponds to the respective field in the struct, in the order they were declared in the struct definition.
-
-#### Example
-
-Given a struct:
-
-```flexa
-struct Person {
-  name: string;
-  age: int;
-}
-```
-
-You can unpack an instance as follows:
-
-```flexa
-var person1 = Person("Alice", 30);
-var [name, age] = person1;
-
-println(name); // "Alice"
-println(age);  // 30
-```
-
-This feature improves readability and reduces boilerplate when working with structured data.
-
-### Iterating Over Structs
-You can use a `foreach` loop to iterate over the key-value pairs of an struct.
-
-```flexa
-using flx.std.types;
-
-foreach (entry: Pair in employee) {
-  println(key + ": " + value);
-}
-```
-
-Unpacked declarations can be used to get key-value entries too.
-
-```flexa
-foreach (var [key, value] in employee) {
-  println(key + ": " + value);
+foreach (var [key, value] in a) {
+  println(key, ": ", value);
 }
 ```
 
 ---
 
-## Array of Structs
+## Enums
 
-You can create arrays of structs to manage collections of complex data.
+### Unnamed Enums
+Declare global `int` constants with optional starting values:
+```flexa
+enum {
+  STATUS_OK = 200,
+  STATUS_CREATED, // 201
+  STATUS_NOT_FOUND = 404
+}
+```
+
+### Named Enums
+Create a distinct enum type accessed through `EnumName.Member`. Named enums support comparisons (`==`, `!=`, `<`, `<=`, `>`, `>=`, `<=>`), `switch`, `is`, `typeof`, `string(...)`, and explicit `int(...)` conversion:
 
 ```flexa
-var people: Person[] = {
-  Person{name="Alice", age=30},
-  Person{name="Bob", age=25},
-  Person{name="Charlie", age=35}
-};
-
-foreach (var person in people) {
-  println(person.name + " is " + person.age + " years old.");
+enum Color {
+  Red = 1,
+  Green,
+  Blue
 }
+
+var c: Color = Color.Green;
+println(c, " ", int(c), " ", c is Color); // Green 2 true
 ```
 
 ---
 
-## What's Next?
-
-Now that you understand how to work with arrays and structs, it's time to learn about **error handling** in Flexa. Head over to the [Error Handling](error-handling) section to dive deeper.
-
----
-
-[← Back to Functions](functions) | [Next: Error Handling →](error-handling)
+[← Back to Functions](functions) | [Next: Objects (Classes & Interfaces) →](objects)

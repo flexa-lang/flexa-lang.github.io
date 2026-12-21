@@ -1,30 +1,24 @@
 # Operators
 
-Operators in Flexa are special symbols or keywords used to perform operations on values and variables. They are categorized by their functionality, such as arithmetic, logical, or assignment operations.
-
-This page provides a concise reference to all operators available in the Flexa language.
+This page provides a reference to all operators available in Flexa v3.
 
 ---
 
 ## Arithmetic Operators
 
-These operators perform basic mathematical operations:
-
 | Operator | Description                     |
 | -------- | ------------------------------- |
-| `+`      | Addition                        |
+| `+`      | Addition (and string/array concatenation) |
 | `-`      | Subtraction                     |
 | `*`      | Multiplication                  |
 | `/`      | Division                        |
 | `%`      | Modulo (remainder)              |
 | `**`     | Exponentiation (power)          |
-| `/%`     | Floor division (integer result) |
+| `/%`     | Floor division                  |
 
 ---
 
 ## Comparison Operators
-
-Used to compare values. These expressions return a boolean result:
 
 | Operator | Description                                                                                  |
 | -------- | -------------------------------------------------------------------------------------------- |
@@ -34,13 +28,13 @@ Used to compare values. These expressions return a boolean result:
 | `>`      | Greater than                                                                                 |
 | `<=`     | Less than or equal                                                                           |
 | `>=`     | Greater than or equal                                                                        |
-| `<=>`    | Three-way comparison. Returns:<br>• `-1` if left < right<br>• `0` if equal<br>• `1` if left > right |
+| `<=>`    | Three-way comparison (`-1` if left < right, `0` if equal, `1` if left > right)               |
 
 ---
 
 ## Logical Operators
 
-Used for boolean logic:
+Logical operators short-circuit:
 
 | Operator | Description |
 | -------- | ----------- |
@@ -52,12 +46,10 @@ Used for boolean logic:
 
 ## Bitwise Operators
 
-Operate directly on binary representations of integers:
-
 | Operator | Description |
 | -------- | ----------- |
 | `&`      | Bitwise AND |
-| `|`     | Bitwise OR  |
+| `|`      | Bitwise OR  |
 | `^`      | Bitwise XOR |
 | `~`      | Bitwise NOT |
 | `<<`     | Left shift  |
@@ -67,71 +59,73 @@ Operate directly on binary representations of integers:
 
 ## Assignment Operators
 
-Used to assign values to variables:
-
-| Operator | Description            |
-| -------- | ---------------------- |
-| `=`      | Simple assignment      |
-| `+=`     | Add and assign         |
-| `-=`     | Subtract and assign    |
-| `*=`     | Multiply and assign    |
-| `/=`     | Divide and assign      |
-| `%=`     | Modulo and assign      |
+| Operator | Description               |
+| -------- | ------------------------- |
+| `=`      | Simple assignment         |
+| `+=`     | Add and assign            |
+| `-=`     | Subtract and assign       |
+| `*=`     | Multiply and assign       |
+| `/=`     | Divide and assign         |
+| `%=`     | Modulo and assign         |
 | `/%=`    | Floor division and assign |
-| `**=`    | Power and assign       |
-| `&=`     | Bitwise AND and assign |
-| `|=`    | Bitwise OR and assign  |
-| `^=`     | Bitwise XOR and assign |
-| `<<=`    | Left shift and assign  |
-| `>>=`    | Right shift and assign |
+| `**=`    | Power and assign          |
+| `&=`     | Bitwise AND and assign    |
+| `|=`     | Bitwise OR and assign     |
+| `^=`     | Bitwise XOR and assign    |
+| `<<=`    | Left shift and assign     |
+| `>>=`    | Right shift and assign    |
 
 ---
 
 ## Increment and Decrement
 
-Shorthand for increasing or decreasing a value:
+Both prefix and postfix forms are supported:
 
-| Operator | Description    |
-| -------- | -------------- |
-| `x++`     | Increment by 1 |
-| `x--`     | Decrement by 1 |
+| Operator | Description |
+| -------- | ----------- |
+| `++x`    | Increment by 1 and return the new value |
+| `--x`    | Decrement by 1 and return the new value |
+| `x++`    | Increment by 1 and return the previous value |
+| `x--`    | Decrement by 1 and return the previous value |
 
 ---
 
-## Type and Introspection Operators
+## Membership Operator (`in`)
 
-Useful for inspecting or identifying values at runtime:
+Checks whether a value is contained in an array or a character/substring is contained in a string:
 
-| Operator       | Description                                     |
-| -------------- | ----------------------------------------------- |
-| `typeof(x)`    | Returns the type name of `x` as a string e.g. `"int"`, `"bool"`, `"string"`, `"MyStruct"` |
-| `typeid(x)`    | Returns a unique integer ID for the type of `x` |
-| `refid(x)`     | Returns the reference ID of an object or array (useful to check if two references point to the same entity) |
-| `is_struct(x)` | Returns `true` if `x` is a struct instance      |
-| `is_array(x)`  | Returns `true` if `x` is an array               |
-| `is_any(x)`    | Returns `true` if `x` is of type `any`          |
+```flexa
+var has_two = 2 in {1, 2, 3};       // true
+var is_vowel = 'a' in "aeiou";      // true
+```
+
+---
+
+## Type Checking & Introspection Operators
+
+In Flexa v3, the binary `is` operator replaces the legacy `is_struct`, `is_array`, and `is_any` operators:
+
+| Operator | Description |
+| -------- | ----------- |
+| `x is T` | Returns `true` if `x` matches type `T` (primitive, `array`, `struct`, `class`, `function`, named `enum`, specific struct/class/parent class, or `interface`) |
+| `typeof(x)` | Returns the runtime type name of `x` as a `string` (e.g. `"int"`, `"string"`, `"MyClass"`) |
+| `typeid(x)` | Returns an integer ID for the runtime type of `x` |
+| `refid(x)`  | Returns the reference ID of an object or array |
+
+```flexa
+var x: any = 42;
+println(x is int);          // true
+println({1, 2} is array);   // true
+println(obj is Iterable);   // true if obj's class implements Iterable
+```
 
 ---
 
 ## Ternary Operator
 
-Shorthand conditional expression:
-
 ```flexa
-condition ? expression_if_true : expression_if_false
+var label = age >= 18 ? "adult" : "minor";
 ```
-
-Example:
-
-```flexa
-var result = age >= 18 ? "adult" : "minor";
-```
-
----
-
-## What's Next?
-
-Now that you understand the data types supported by Flexa, it's time to learn how to declare and use **variables and constants**. Head over to the [Variables and Constants](variables-and-constants) section to dive deeper.
 
 ---
 

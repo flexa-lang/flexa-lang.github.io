@@ -1,61 +1,56 @@
 # Flexa Documentation
 
-Welcome to the official documentation of the **Flexa Scripting Language**! Flexa is a toy scripting language developed for fun.
+Welcome to the official documentation of the **Flexa Scripting Language (v3)**! Flexa is a toy scripting language developed for fun.
+
+> Looking for an older version? See [Flexa v2 Documentation](docs/v2/) or [Flexa v1 Documentation](docs/v1/).
 
 ## Features
 
-- **Simple Syntax**: Flexa's syntax is clean and easy to learn.
-- **Strong Typing**: Flexa supports static typing when defined, ensuring safer and more predictable code.
-- **Standard Library**: Flexa comes with a comprehensive set of built-in libraries for common tasks like file handling, networking, and data manipulation.
-- **Cross-Platform**: Write once, run anywhere. Flexa programs can be executed on multiple platforms without modification.
-- **Extensible**: Flexa allows you to create and use custom libraries, making it highly adaptable to your needs.
+- **Simple and Explicit Syntax**: Clean keyword-based syntax where every imported name has an explicit import statement.
+- **Dynamic with Optional Checked Types**: Default `any` typing with optional static and runtime type checking when annotations are present.
+- **Arbitrary-Precision Integers**: `int` values automatically promote beyond 64-bit without silent overflow.
+- **Object-Oriented & Modular**: File-based modules with `private` blocks, classes with single inheritance and visibility blocks, interfaces with default methods, and class-based exceptions.
+- **Standard Library**: Built-in prelude (`print`, `println`, `read`, `log`, `Exception`, `Iterable`, `Iterator`) plus `flx.core.*` and `flx.std.*` modules.
 
 ## Getting Started
 
-1. **Install Flexa**: Download and install the Flexa interpretor from the [official repository](https://github.com/flexa-lang/flexascript).
-2. **Write Your First Program**: Create a `.flx` file and start coding! Here's a simple example:
+1. **Install Flexa**: Build or download the Flexa interpreter from the [official repository](https://github.com/flexa-lang/flexa-new-vm).
+2. **Write Your First Program**: Create a `.flx` file and start coding:
 
     ```flexa
     println("Hello, Flexa!");
     ```
 
-3. **Run Your Program**: Use the Flexa interpretor to execute your code:
+3. **Run Your Program**: Execute your code with the interpreter:
 
     ```bash
-    flexa hello_world.flx
+    Interpreter.exe -w . -m hello_world.flx -l std/src
     ```
 
-4. **Explore the Documentation**: Dive deeper into Flexa by reading the [official documentation](https://flexa-lang.github.io/docs/).
+4. **Explore the Documentation**: Dive deeper into Flexa v3 by reading the [official documentation](https://flexa-lang.github.io/docs/).
 
-## Documentation
+## Documentation (v3)
 
-The Flexa documentation is organized into sections, starting from the basics and progressing to advanced topics. Here's what you'll find:
+The Flexa v3 documentation is organized into sections, starting from the basics and progressing to advanced topics:
 
-1. [Introduction](https://flexa-lang.github.io/docs/introduction): Learn about Flexa's design philosophy and core concepts.
-2. [Basic Syntax](https://flexa-lang.github.io/docs/basic-syntax): Understand the fundamental syntax and structure of Flexa programs.
-3. [Operators](https://flexa-lang.github.io/docs/operators): Perform calculations, comparisons, and logical operations.
-3. [Data Types](https://flexa-lang.github.io/docs/data-types): Explore the types of data you can work with in Flexa.
-4. [Variables and Constants](https://flexa-lang.github.io/docs/variables-and-constants): Learn how to declare and use variables and constants.
-5. [Control Structures](https://flexa-lang.github.io/docs/control-structures): Master conditionals, loops, and flow control.
-6. [Functions](https://flexa-lang.github.io/docs/functions): Discover how to define and use functions in Flexa.
-7. [Data Structures](https://flexa-lang.github.io/docs/data-structures): Work with arrays, structs, and other data structures.
-8. [Error Handling](https://flexa-lang.github.io/docs/error-handling): Handle errors and exceptions gracefully.
-9. [Built-in Libraries](https://flexa-lang.github.io/docs/built-in-libraries): Explore the powerful libraries included with Flexa.
-10. [Built-in Functions](https://flexa-lang.github.io/docs/built-in-functions): Learn about the essential functions provided by Flexa.
-11. [Advanced Examples](https://flexa-lang.github.io/docs/advanced-examples): See real-world examples of Flexa in action.
-12. [FAQ and Common Issues](https://flexa-lang.github.io/docs/faq-and-common-issues): Find answers to frequently asked questions.
-13. [Contributing](https://flexa-lang.github.io/docs/contributing): Learn how to contribute to the Flexa project.
+1. [Introduction](https://flexa-lang.github.io/docs/introduction): Design philosophy and core concepts of Flexa v3.
+2. [Basic Syntax](https://flexa-lang.github.io/docs/basic-syntax): Comments, modules (`using`, `as`, `from ... use`, `private`), I/O primitives, and program structure.
+3. [Data Types](https://flexa-lang.github.io/docs/data-types): Primitive types (`bool`, `int`, `float`, `byte`, `char`, `string`), enums, composite types, and type casting.
+4. [Operators](https://flexa-lang.github.io/docs/operators): Arithmetic, comparison, logical, bitwise, assignment, `in`, and the `is` type operator.
+5. [Variables and Constants](https://flexa-lang.github.io/docs/variables-and-constants): `var`, `const`, value vs. reference semantics, and scoping rules.
+6. [Control Structures](https://flexa-lang.github.io/docs/control-structures): Conditionals, loops, and `foreach` over arrays, strings, structs, and `Iterable` objects.
+7. [Functions](https://flexa-lang.github.io/docs/functions): Function declarations, default and rest parameters, overloads, lambdas, and closures.
+8. [Data Structures](https://flexa-lang.github.io/docs/data-structures): Arrays, structs, positional constructors, unpacking, and enums.
+9. [Objects (Classes & Interfaces)](https://flexa-lang.github.io/docs/objects): Classes, visibility blocks, `static` members, inheritance (`extends`/`super`), interfaces, and `Iterable`.
+10. [Error Handling](https://flexa-lang.github.io/docs/error-handling): `Exception` hierarchy (`IndexError`, `KeyError`, `ValueError`), `try`/`catch` by type, and `throw`.
+11. [Built-in Libraries](https://flexa-lang.github.io/docs/built-in-libraries): `flx.core.*` native modules and `flx.std.*` standard library classes and utilities.
+12. [Built-in Functions & Prelude](https://flexa-lang.github.io/docs/built-in-functions): `flx.prelude`, `out`/`in` primitives, and `len`.
+13. [Advanced Examples](https://flexa-lang.github.io/docs/advanced-examples): Complete Flexa v3 programs combining modules, classes, interfaces, collections, and exceptions.
+14. [FAQ and Common Issues](https://flexa-lang.github.io/docs/faq-and-common-issues): Answers to frequently asked questions.
+15. [Contributing](https://flexa-lang.github.io/docs/contributing): How to contribute to the Flexa project.
 
-Start your journey with Flexa by reading the [Introduction](https://flexa-lang.github.io/docs/introduction).
-
-## Contributing
-
-Flexa is an open-source project, and we welcome contributions from the community. Whether you want to report a bug, suggest a feature, or submit code, your help is appreciated. Check out the [Contributing Guide](https://flexa-lang.github.io/docs/contributing) to learn how to get involved.
+Previous versions: [Flexa v2](https://flexa-lang.github.io/docs/v2/) | [Flexa v1](https://flexa-lang.github.io/docs/v1/).
 
 ## License
 
 Flexa is licensed under the [MIT License](https://mit-license.org/). See the [LICENSE](LICENSE) file for more details.
-
----
-
-Happy coding with Flexa! 🚀

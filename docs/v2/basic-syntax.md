@@ -4,6 +4,19 @@ In this section, we'll explore the basic syntax of the Flexa language. You'll le
 
 ---
 
+## Namespaces
+
+Namespaces are used to organize code and avoid naming conflicts, but it's not mandatory. A namespace is declared at the beginning of a Flexa file using the `namespace` keyword, followed by an identifier and a semicolon.
+
+```flexa
+namespace my_namespace;
+```
+
+All code in the file belongs to this namespace. If no namespace is specified, the default `__default__` namespace is used.
+
+
+---
+
 ## Comments
 
 Flexa supports two types of comments:
@@ -30,34 +43,25 @@ using flx.std.types; // Import the standard types library
 using my_libraries.utils; // Import a custom library
 ```
 
-You also can use wildcard semantic to import all modules (`.flx` files) in a folder:
-
-```flexa
-using my_libraries.*;
-```
-
-And finally, it is possible to import specifics declarations in a module using the following syntax:
-
-```flexa
-from custom_lib use Foo, Bar;
-```
-
 ---
 
 ## Basic Program Structure
 
 A Flexa program typically consists of:
-1. **Library imports**.
-2. **Function and variable declarations**.
-3. **Executable code** (e.g., function calls).
+1. A **namespace declaration**.
+2. **Library imports**.
+3. **Function and variable declarations**.
+4. **Executable code** (e.g., function calls).
 
 Here's an example of a simple Flexa program:
 
 ```flexa
-using flx.std.random;
+namespace hello_world;
+
+using flx.std.strings;
 
 fun main() {
-  println("Hello, Flexa", "!".repeat("!", Random.randi_range(0, 3)));
+  println("Hello, Flexa", flx::repeat("!", 3));
 }
 
 fun main();
@@ -106,7 +110,7 @@ println("Yout age is ", age, "!");
 Code blocks are enclosed in curly braces `{}` and are used to group multiple statements together. They are commonly used in functions, loops, and conditionals.
 
 ```flexa
-{
+<statement> {
   var a = 10;
   var b = 20;
   println(a + b);

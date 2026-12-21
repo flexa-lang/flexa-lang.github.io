@@ -1,46 +1,47 @@
-# Introduction to Flexa
+# Introduction to Flexa (v3)
 
-Welcome to the **Flexa Programming Language**! Flexa is a toy programming language developed for fun. This language is designed with everything I find interesting in other programming languages ​​I know.
+Welcome to the **Flexa Programming Language**! Flexa is a toy programming language developed for fun, interpreted by a bytecode virtual machine written in C++20.
+
+> Looking for the previous version? See the [Flexa v2 Documentation](v2/).
 
 ---
 
-## What is Flexa?
+## What is Flexa v3?
 
-Flexa is a statically-typed, general-purpose language that emphasizes simplicity, readability, and flexibility. It combines the best features of modern programming languages with a clean and intuitive syntax, making it easy to learn and use.
+Flexa v3 is a dynamically-typed language with optional checked type annotations, explicit file-based modules, object-oriented programming (classes, single inheritance, visibility blocks, interfaces), and a standard library written in Flexa.
 
 ### Key Features
-- **Simple and Clean Syntax**: Flexa's syntax try to be easy to read and write, reducing the cognitive load on developers.
-- **Strong Typing with Type Inference**: Flexa ensures type safety while allowing you to omit type declarations when the type can be inferred.
-- **Standard Library**: Flexa comes with a small set of built-in libraries for tasks like file handling, networking, data manipulation, and more.
-- **Cross-Platform**: Flexa programs can run on multiple platforms (Windows and Linux for now) without modification, thanks to its portable runtime.
-- **Extensible**: Flexa allows you to create and use custom libraries, making it highly adaptable to your specific needs.
+- **Explicit and Readable**: Keyword-based syntax where every imported symbol comes from an explicit `using` or `from ... use` statement (no global namespaces).
+- **Dynamic with Optional Checked Types**: Variables default to `any`, while explicit type annotations are checked at compile time and at runtime when receiving `any` values.
+- **Arbitrary-Precision Integers**: `int` values use fast 64-bit integers in the common case and automatically promote to big integers without silent overflow.
+- **Classes & Interfaces**: Single inheritance (`extends`, `super`), visibility blocks (`public`, `protected`, `private`), `static` members, and `interface` definitions with default methods.
+- **Prelude & Standard Library**: `flx.prelude` is automatically imported and provides `print`, `println`, `read`, `log`, `Exception` (`IndexError`, `KeyError`, `ValueError`), `Iterator`, and `Iterable`. The standard library (`flx.std.*`) provides class-based collections, DSLs (JSON, XML, YAML, FML), math, strings, and testing utilities.
 
 ---
 
 ## Getting Started
 
-To start using Flexa, you'll need to:
-1. **Install the Flexa Interpreter**: Download and install the Flexa interpreter and runtime from the [official repository](https://github.com/flexa-lang).
-2. **Write Your First Program**: Create a `.flx` file and write your code. Here's a simple example:
+1. **Build or Download the Interpreter**: Get the interpreter from the [Flexa repository](https://github.com/flexa-lang/flexa-new-vm).
+2. **Write Your First Program**: Create a `.flx` file:
 
    ```flexa
-   println("Hello, Flexa!");
+   println("Hello, Flexa v3!");
    ```
 
-3. **Run Your Program**: Use the Flexa interpreter to execute your code:
+3. **Run Your Program**:
 
    ```bash
-   ./flexa ./hello_world.flx
+   Interpreter.exe -w . -m hello_world.flx -l std/src
    ```
 
-4. **Explore the Documentation**: Continue learning about Flexa by reading the [Basic Syntax](basic-syntax) guide.
+   Running the interpreter without `-w`/`-m` opens the interactive **REPL**, which preserves variables, functions, classes, and module imports across entries.
 
 ---
 
 ## What's Next?
 
-Now that you have a basic understanding of Flexa, it's time to dive deeper into its syntax and features. The next section, [Basic Syntax](basic-syntax), will introduce you to the fundamental building blocks of Flexa programs.
+Head over to [Basic Syntax](basic-syntax) to learn about comments, modules, imports, and basic input/output.
 
 ---
 
-[← Back to Home](/) | [Next: Basic Syntax →](basic-syntax)
+[← Back to Docs Index](index) | [Next: Basic Syntax →](basic-syntax)

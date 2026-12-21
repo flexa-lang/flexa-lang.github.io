@@ -13,7 +13,7 @@ Arrays are collections of elements of the same type. They are useful for storing
 Arrays are declared using the following syntax:
 
 ```flexa
-var array_name: type[size];
+var array_name: type[] = {element1, element2, ...};
 ```
 
 - `array_name`: The name of the array.
@@ -242,4 +242,4 @@ Now that you understand how to work with arrays and structs, it's time to learn 
 
 ---
 
-[← Back to Classes](objects) | [Next: Error Handling →](error-handling)
+[← Back to Functions](functions) | [Next: Error Handling →](error-handling)

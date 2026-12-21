@@ -137,7 +137,7 @@ using flx.core.files;
 using flx.core.console;
 
 fun list_files(directory: string): void {
-    var entries = read_dir(directory);
+    var entries = list_dir(directory);
     foreach (var entry in entries) {
         var path = directory + "/" + entry;
         if (is_dir(path)) {

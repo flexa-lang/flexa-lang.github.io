@@ -104,11 +104,12 @@ Useful for inspecting or identifying values at runtime:
 
 | Operator       | Description                                     |
 | -------------- | ----------------------------------------------- |
-| `typeof(x)`    | Returns the type name of `x` as a string e.g.:<br> `"bool"`, `"int"`, `"float"`, `"string"`,<br> `"<struct StructType>"`, `"<class ClassType>"`, `"<fun fun_signature>"`<br>, `"int[10]"`, `"<struct StructType>[5][10]"` |
-| `basetypeof(x)` | Returns the type name of `x` as a string e.g. `"int"`, `"bool"`, `"string"`, `"struct"`, `"class"`, `"array"` |
+| `typeof(x)`    | Returns the type name of `x` as a string e.g. `"int"`, `"bool"`, `"string"`, `"MyStruct"` |
 | `typeid(x)`    | Returns a unique integer ID for the type of `x` |
 | `refid(x)`     | Returns the reference ID of an object or array (useful to check if two references point to the same entity) |
-| `x instanceof ClassType` | Returns `true` if `x` is a instance of a class type |
+| `is_struct(x)` | Returns `true` if `x` is a struct instance      |
+| `is_array(x)`  | Returns `true` if `x` is an array               |
+| `is_any(x)`    | Returns `true` if `x` is of type `any`          |
 
 ---
 
