@@ -103,11 +103,7 @@ greet("Alice");   // Prints "Hello, Alice!"
 Functions can have rest parameters, which are used to receive a undefined number of parameters.
 
 ```flexa
-fun max(...values): float {
-  if (len(values) == 0) {
-    return null;
-  }
-
+fun max(...values: float): float {
   var greater: float = values[0];
 
   foreach (var val: float in values) {
@@ -117,8 +113,11 @@ fun max(...values): float {
   return greater;
 }
 
-println(max(1, 2, 3));
+println(max(1, 2, 3)); // Prints 3.0
+println(max(4));       // Prints 4.0
 ```
+
+In the current interpreter, a call to a function with a rest parameter always has to pass at least one value: `max()` is rejected with `function 'max()' was never declared`. A rest parameter without a type needs at least two values: with `fun only(...values)`, `only(5)` is rejected with `function 'only(int)' was never declared`.
 
 ---
 
@@ -192,7 +191,7 @@ fun apply_twice(func: function, x: int): int {
   return func(func(x));
 }
 
-var result = apply_twice(fun (x: int): int { return x + 1; }, 5); // result = 7
+var result = apply_twice(lambda (x: int): int { return x + 1; }, 5); // result = 7
 ```
 
 ---

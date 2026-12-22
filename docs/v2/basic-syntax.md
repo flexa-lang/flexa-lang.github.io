@@ -64,8 +64,10 @@ fun main() {
   println("Hello, Flexa", flx::repeat("!", 3));
 }
 
-fun main();
+main();
 ```
+
+Names declared in a library namespace are reached with the `namespace::` prefix (as in `flx::repeat`), or without it after `include namespace flx;`.
 
 ---
 
@@ -77,10 +79,11 @@ Variables are declared using the `var` keyword, followed by the variable name, a
 ```flexa
 var x: int = 10; // Declare an integer variable
 var y = 20;      // Type inference, y is declared as any and value is inferred as int
+var a: int[3];   // Array type with a size, see Data Structures
 ```
 
 ### Constants
-Constants are declared using the `const` keyword and must be initialized with a value.
+Constants are declared using the `const` keyword and should be initialized with a value (a constant declared without one can never get a value).
 
 ```flexa
 const PI: float = 3.1415; // Declare a constant
@@ -93,8 +96,8 @@ const PI: float = 3.1415; // Declare a constant
 Flexa provides built-in functions for basic input and output operations:
 - `print(...args)`: Prints a message to the console without a newline.
 - `println(...args)`: Prints a message to the console with a newline.
-- `read(...args)`: Reads a line of input from the console.
-- `readch()`: Reads a single character from the console.
+- `read(...args)`: Prints the arguments as a prompt (without a newline) and reads a line of input from the console.
+- `readch()`: Reads a single character from the console. It takes no arguments.
 
 ```flexa
 var name = read("Enter your name:");

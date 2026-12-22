@@ -6,13 +6,13 @@ Welcome to the **Flexa Programming Language**! Flexa is a toy programming langua
 
 ## What is Flexa?
 
-Flexa is a statically-typed, general-purpose language that emphasizes simplicity, readability, and flexibility. It combines the best features of modern programming languages with a clean and intuitive syntax, making it easy to learn and use.
+Flexa is a general-purpose language with optional type annotations, checked before the program runs when the type of the value is known. It emphasizes simplicity, readability, and flexibility. It combines the best features of modern programming languages with a clean and intuitive syntax, making it easy to learn and use.
 
 ### Key Features
 - **Simple and Clean Syntax**: Flexa's syntax try to be easy to read and write, reducing the cognitive load on developers.
-- **Strong Typing with Type Inference**: Flexa ensures type safety while allowing you to omit type declarations when the type can be inferred.
+- **Optional Typing**: variables with a type annotation are type checked when the type of the value is known before running; a variable declared without one is `any` and accepts any value.
 - **Standard Library**: Flexa comes with a small set of built-in libraries for tasks like file handling, networking, data manipulation, and more.
-- **Cross-Platform**: Flexa programs can run on multiple platforms (Windows and Linux for now) without modification, thanks to its portable runtime.
+- **Portable Runtime**: the reference build is Windows x64. A Linux build exists, but it is not verified, and the graphics and sound libraries are Windows only.
 - **Extensible**: Flexa allows you to create and use custom libraries, making it highly adaptable to your specific needs.
 
 ---

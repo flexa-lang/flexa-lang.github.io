@@ -10,11 +10,11 @@ Here are the main built-in functions in Flexa:
 
 1. **print**: Writes one or more values to the console without a newline.
 2. **println**: Writes one or more values to the console followed by a newline.
-3. **read**: Reads a line of input from the console; can optionally display one or more prompt messages.
-4. **readch**: Reads a single character from the console; can also accept prompt messages.
+3. **read**: Reads a line of input from the console; can optionally display one or more prompt messages, printed without a newline.
+4. **readch**: Reads a single character from the console. It takes no arguments.
 5. **len**: Returns the length of a string or array.
 6. **sleep**: Pauses the program for a specified number of milliseconds.
-7. **system**: Executes a system command.
+7. **system**: Executes a system command and returns its exit code.
 
 ---
 
@@ -69,7 +69,7 @@ The `readch` function reads a single character from the console.
 
 #### Syntax
 ```flexa
-var char = readch();
+var ch = readch();
 ```
 
 #### Example
@@ -112,7 +112,7 @@ println("Go!");
 ```
 
 ### 7. **system**
-The `system` function executes a system command.
+The `system` function executes a system command. The command writes its output straight to the console, and `system` returns the exit code as an `int`.
 
 #### Syntax
 ```flexa
@@ -122,14 +122,14 @@ var result = system(command);
 #### Example
 ```flexa
 var result = system("ls -l"); // Lists files in the current directory (Unix-based systems)
-println(result);
+println(result);              // Prints the exit code, 0 on success
 ```
 
 ---
 
 ## Input and Output with Multiple Parameters
 
-The functions `print`, `println`, `read`, and `readch` in Flexa support **zero or more arguments**. This means you can pass any number of values to these functions, and they will automatically concatenate and format them.
+The functions `print`, `println` and `read` in Flexa support **zero or more arguments**. This means you can pass any number of values to these functions, and they will automatically concatenate and format them.
 
 This makes input and output highly flexible and convenient, especially for debugging or building dynamic messages.
 
@@ -150,7 +150,8 @@ print("Name: ", name, ", Age: ", age);
 ```
 
 ```flexa
-var key = readch("Press any key to continue...");
+print("Press any key to continue...");
+var key = readch();
 println("You pressed:", " ", key);
 ```
 
@@ -175,7 +176,7 @@ println("Hello, " + name + "!");
 
 println("Press any key to exit...");
 var key = readch();
-println("You pressed: " + key);
+println("You pressed: ", key);
 ```
 
 ### Example 2: Measuring Array Length
@@ -197,9 +198,9 @@ println("Blast off!");
 ### Example 4: Executing System Commands
 ```flexa
 println("Listing files in the current directory:");
-var result = system("dir"); // Windows
+var result = system("dir"); // Windows, the listing goes straight to the console
 // var result = system("ls -l"); // Unix-based systems
-println(result);
+println("Exit code: ", result);
 ```
 
 ---
@@ -208,14 +209,28 @@ println(result);
 
 1. **Use `println` for Debugging**: Use `println` to print debug messages during development.
    ```flexa
-   println("Debug: Current value = " + value);
+   println("Debug: Current value = ", value);
    ```
 
 2. **Validate Input**: Always validate input from the user to avoid unexpected behavior.
    ```flexa
-   using flx.std.utils; // is_number
+   using flx.std.chars; // is_digit
 
-   var age = read();
+   include namespace flx;
+
+   fun is_number(text: string): bool {
+     if (text == "") {
+       return false;
+     }
+     foreach (var c in text) {
+       if (not is_digit(c)) {
+         return false;
+       }
+     }
+     return true;
+   }
+
+   var age = read("Your age: ");
    if (is_number(age)) {
      println("Your age is: ", age);
    } else {

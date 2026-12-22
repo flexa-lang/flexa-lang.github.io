@@ -42,10 +42,14 @@ When an array has a fixed size (e.g. `int[10]`), you can initialize it in differ
 
 | Syntax                          | Description                                            |
 | ------------------------------- | ------------------------------------------------------ |
-| `var arr: int[10];`             | Declares an array with 10 elements (all uninitialized) |
+| `var arr: int[10];`             | Declares the variable with the array type only; it has no value until an array is assigned to it |
 | `var arr: int[10] = {};`        | Initializes all positions with `null`                  |
 | `var arr: int[10] = {0};`       | Initializes all positions with the value `0`           |
 | `var arr: int[10] = {1,2,...};` | Initializes with explicit values per index             |
+
+Reading `arr` declared as `var arr: int[10];` before assigning it fails with `variable 'arr' is undefined`, and `arr[0] = 7;` fails at runtime. Assign an array first (`arr = {7, 8, 9};`).
+
+The size can come from a variable (`var parts: string[n] = {""};`), and each dimension of a multidimensional array takes its own size (`var grid: int[2][3];`). The interpreter does not check that an explicit list matches the size: `var d: int[3] = {1, 2, 3, 4};` gives an array of length 4.
 
 #### Example
 
@@ -86,9 +90,11 @@ You can use a `foreach` loop to iterate over the elements of an array:
 
 ```flexa
 foreach (var num in numbers) {
-  println("Number: " + num);
+  println("Number: ", num);
 }
 ```
+
+For an array of strings, give the loop variable its type (`foreach (var name: string in names)`); see the known limitation in [Control Structures](control-structures).
 
 ---
 
@@ -157,10 +163,10 @@ struct Employee {
 var employee: Employee = Employee{
   name="Bob",
   address=Address{street="123 Main St", city="Springfield"}
-}
-```
+};
 
-Aqui está a seção atualizada com a nova informação sobre *unpacking* de variáveis `struct` em Flexa:
+println(employee.address.city); // Prints "Springfield"
+```
 
 ### Unpacking Struct Variables
 
@@ -172,7 +178,7 @@ In Flexa, variables of type `struct` can be *unpacked* directly into multiple va
 var [field1, field2, ...] = struct_variable;
 ```
 
-Each variable on the left-hand side corresponds to the respective field in the struct, in the order they were declared in the struct definition.
+Each variable on the left-hand side takes the value of the field with the same name, so the order does not matter. A name that is not a field of the struct is rejected (`'nm' is not a member of 'Person'`).
 
 #### Example
 
@@ -180,16 +186,16 @@ Given a struct:
 
 ```flexa
 struct Person {
-  name: string;
-  age: int;
+  var name: string;
+  var age: int;
 }
 ```
 
 You can unpack an instance as follows:
 
 ```flexa
-var person1 = Person("Alice", 30);
-var [name, age] = person1;
+var person1 = Person{name="Alice", age=30};
+var [age, name] = person1;
 
 println(name); // "Alice"
 println(age);  // 30
@@ -198,23 +204,25 @@ println(age);  // 30
 This feature improves readability and reduces boilerplate when working with structured data.
 
 ### Iterating Over Structs
-You can use a `foreach` loop to iterate over the key-value pairs of an struct.
+You can use a `foreach` loop to iterate over the key-value pairs of an struct. Each item is a built-in `Entry` struct (no import needed) with the fields `key` and `value`.
 
 ```flexa
-using flx.std.types;
-
-foreach (entry: Pair in employee) {
-  println(key + ": " + value);
+foreach (var entry: Entry in person) {
+  println(entry.key, ": ", entry.value);
 }
 ```
 
 Unpacked declarations can be used to get key-value entries too.
 
 ```flexa
-foreach (var [key, value] in employee) {
-  println(key + ": " + value);
+foreach (var [key, value] in person) {
+  println(key, ": ", value);
 }
+// age: 30
+// name: Alice
 ```
+
+In the current interpreter, the fields come in alphabetical order of their names, not in the order of the declaration.
 
 ---
 
@@ -229,10 +237,12 @@ var people: Person[] = {
   Person{name="Charlie", age=35}
 };
 
-foreach (var person in people) {
-  println(person.name + " is " + person.age + " years old.");
+for (var i = 0; i < len(people); i++) {
+  println(people[i].name, " is ", people[i].age, " years old.");
 }
 ```
+
+In the current interpreter, `foreach` over an array of structs is rejected (`'name' is not a member of 'Entry'`), so the example iterates by index.
 
 ---
 

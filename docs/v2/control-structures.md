@@ -141,7 +141,7 @@ while (condition) {
 var i = 0;
 
 while (i < 5) {
-  println("i = " + i);
+  println("i = ", i);
   i++;
 }
 ```
@@ -162,7 +162,7 @@ do {
 var i = 0;
 
 do {
-  println("i = " + i);
+  println("i = ", i);
   i++;
 } while (i < 5);
 ```
@@ -185,7 +185,7 @@ for (expression1; expression2; expression3) {
 
 ```flexa
 for (var i = 0; i < 5; i++) {
-  println("i = " + i);
+  println("i = ", i);
 }
 ```
 
@@ -205,7 +205,17 @@ foreach (var element in collection) {
 var numbers = {1, 2, 3, 4, 5};
 
 foreach (var num in numbers) {
-  println("Number: " + num);
+  println("Number: ", num);
+}
+```
+
+#### Known limitation
+
+In the current interpreter, a loop variable declared without a type is checked as `char` when the elements are strings, and as `Entry` when the elements are structs. `foreach (var w in words) { if (w == "ab") ... }` is rejected with `invalid '==' operation for types 'char' and 'string'`. Give the loop variable its type (`foreach (var w: string in words)`). For an array of structs, the typed form is rejected too (`found Entry in definition of 'person', expected Person type`); iterate by index instead:
+
+```flexa
+for (var i = 0; i < len(people); i++) {
+  println(people[i].name);
 }
 ```
 
@@ -234,7 +244,7 @@ for (var i = 0; i < 10; i++) {
   if (i == 5) {
     break; // Exit the loop when i == 5
   }
-  println("i = " + i);
+  println("i = ", i);
 }
 ```
 
@@ -247,7 +257,7 @@ for (var i = 0; i < 10; i++) {
   if (i % 2 == 0) {
     continue; // Skip even numbers
   }
-  println("i = " + i);
+  println("i = ", i);
 }
 ```
 

@@ -1,6 +1,6 @@
 # Data Types
 
-Flexa is a statically-typed language, which means that every variable and expression has a type that is known at 'compile' time. Flexa supports a variety of data types, including primitive types, composite types, and special types. In this section, we'll explore these types in detail.
+Flexa is dynamically typed, with optional type annotations. A variable declared with a type is checked before the program runs when the type of the value is known; a variable declared without one is `any` and accepts any value. Flexa supports a variety of data types, including primitive types, composite types, and special types. In this section, we'll explore these types in detail.
 
 ---
 
@@ -42,7 +42,7 @@ Primitive types are the basic building blocks of Flexa programs. They include:
      ```
 
 ### 4. **Character (`char`)**
-   - Represents a single Unicode character (e.g., `'a'`, `'😊'`).
+   - Represents a single character (e.g., `'a'`). The literal holds one byte, so a character that takes more than one byte in UTF-8, like `'ç'` or `'😊'`, is rejected (`missing terminating ' character`); keep it in a string.
    - Example:
      ```flexa
      var grade: char = 'A';
@@ -53,6 +53,17 @@ Primitive types are the basic building blocks of Flexa programs. They include:
    - Example:
      ```flexa
      var message: string = "Welcome to Flexa!";
+     ```
+   - Strings delimited by backticks can span multiple lines and interpolate expressions with `${...}`. Double-quoted strings do not interpolate: `"hello ${name}"` prints the text as written.
+   - Example:
+     ```flexa
+     var name = "Flexa";
+     var n = 3;
+     var text = `line one
+     line two ${name} v${n + 1}`;
+     println(text);
+     // line one
+     // line two Flexa v4
      ```
 
 ---
@@ -67,7 +78,10 @@ Composite types are used to group multiple values together. They include:
      ```flexa
      var numbers: int[] = {1, 2, 3, 4, 5};
      var matrix: int[3][3] = {% raw %}{{1, 2, 3}, {1, 2, 3}, {1, 2, 3}}{% endraw %};
+     var sized: int[5] = {0};  // size in the type, every position starts as 0
+     var grid: int[2][3];      // size in the type, no value until assigned
      ```
+   - The size can be given in the type for each dimension (`int[3]`, `int[2][3]`). See [Data Structures](data-structures) for the initialization rules.
 
 ### 2. **Structs**
    - Represents a user-defined type that groups related data.
@@ -76,7 +90,7 @@ Composite types are used to group multiple values together. They include:
      struct Person {
        var name: string;
        var age: int;
-     };
+     }
 
      var person: Person = Person{name="Alice", age=30};
      var person2: struct Person; // classes has precedence when identifing a type, so it's possible to disambiguity by using struct before struct type in case of has both struct and class with same name
@@ -99,11 +113,12 @@ Composite types are used to group multiple values together. They include:
         return true;
        }
 
-     };
+     }
 
      var car: Car = Car("Gurgel", "Itaipu");
      var car2: class Car;
      ```
+   - The closing brace of a `struct` or `class` declaration is not followed by `;` (`};` is a syntax error).
 
 ---
 
@@ -147,7 +162,11 @@ Flexa supports type inference, which means you don't always need to explicitly s
 var x = 10;       // x is any, but it's value is inferred as int
 var y = 3.14;     // y is any, but it's value is inferred as float
 var z = "Flexa";  // z is any, but it's value is inferred as string
+z = 10;           // allowed, z is any
+println(typeof(x)); // int, typeof reports the type of the value
 ```
+
+When the type of the value is known before the program runs, a variable declared with a type only accepts values of that type; `var x: int = 10; x = "abc";` is rejected before the program runs (`invalid '=' operation for types 'int' and 'string'`). In the current interpreter, a value that is `any` at that point, such as an untyped parameter, is not checked: `fun f(x) { var b: int = x; return b; }` returns `"abc"` for `f("abc")`.
 
 ---
 
@@ -157,7 +176,9 @@ Flexa allows you to explicitly convert values from one type to another using typ
 
 ```flexa
 var a: int = 10;
-var b: float = float(a); // Cast int to float
+var b: float = float(a); // Cast int to float, b is 10.0
+var c = int(3.7);        // 3, the fraction is dropped
+var d = string(5);       // "5"
 ```
 
 ---

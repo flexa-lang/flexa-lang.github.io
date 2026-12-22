@@ -12,13 +12,17 @@ These operators perform basic mathematical operations:
 
 | Operator | Description                     |
 | -------- | ------------------------------- |
-| `+`      | Addition                        |
+| `+`      | Addition (also concatenates strings) |
 | `-`      | Subtraction                     |
 | `*`      | Multiplication                  |
-| `/`      | Division                        |
+| `/`      | Division, the result is always a `float` (`7 / 2` is `3.5`, `6 / 2` is `3.0`) |
 | `%`      | Modulo (remainder)              |
 | `**`     | Exponentiation (power)          |
-| `/%`     | Floor division (integer result) |
+| `/%`     | Floor division, rounds down and gives a `float` (`7 /% 2` is `3.0`) |
+
+Division by zero (`10 / 0`, `10.0 / 0`) throws an `Exception` with the message `division by zero encountered`.
+
+`+` joins a `string` with another `string` or a `char` (`"a" + 'b'` is `"ab"`). A `string` plus an `int`, `float`, `bool` or struct is rejected (`invalid '+' operation for types 'string' and 'int'`): convert the value with `string(x)` first, or pass the values as separate arguments to `print`/`println`.
 
 ---
 
@@ -109,7 +113,7 @@ Useful for inspecting or identifying values at runtime:
 | `refid(x)`     | Returns the reference ID of an object or array (useful to check if two references point to the same entity) |
 | `is_struct(x)` | Returns `true` if `x` is a struct instance      |
 | `is_array(x)`  | Returns `true` if `x` is an array               |
-| `is_any(x)`    | Returns `true` if `x` is of type `any`          |
+| `is_any(x)`    | In the current interpreter, returns `true` when `x` is read from a struct or class field declared as `any`; for local variables and parameters it returns `false`, even when they are declared `any` |
 
 ---
 

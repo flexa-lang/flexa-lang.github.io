@@ -8,12 +8,12 @@ The Flexa documentation is organized into sections, starting from the basics and
 4. [Data Types](data-types): Explore the types of data you can work with in Flexa.
 5. [Variables and Constants](variables-and-constants): Learn how to declare and use variables and constants.
 6. [Control Structures](control-structures): Master conditionals, loops, and flow control.
-7. [Functions](function): Discover how to define and use functions in Flexa.
+7. [Functions](functions): Discover how to define and use functions in Flexa.
 8. [Data Structures](data-structures): Work with arrays, structs, and other data structures.
 9. [Error Handling](error-handling): Handle errors and exceptions gracefully.
 10. [Built-in Libraries](built-in-libraries): Explore the powerful libraries included with Flexa.
 11. [Built-in Functions](built-in-functions): Learn about the essential functions provided by Flexa.
-12. [Advanced Examples](advanced-xamples): See real-world examples of Flexa in action.
+12. [Advanced Examples](advanced-examples): See real-world examples of Flexa in action.
 13. [FAQ and Common Issues](faq-and-common-issues): Find answers to frequently asked questions.
 14. [Contributing](contributing): Learn how to contribute to the Flexa project.
 

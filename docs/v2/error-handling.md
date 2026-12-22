@@ -18,18 +18,18 @@ try {
 ```
 
 - `try`: The block of code where exceptions are monitored.
-- `catch`: The block of code that handles the exception. The `error` variable holds the exception object.
+- `catch`: The block of code that handles the exception. The `error` variable holds the exception object, a built-in `Exception` struct (no import needed) with the fields `error` (the message, a `string`) and `code` (an `int`). The variable is written without `var` (`catch (var error)` is a syntax error) and may carry the type: `catch (error: Exception)`.
 
 ### Example
 ```flexa
-using flx.std.types;
-
 try {
   var result = 10 / 0; // This will throw a division by zero error
-} catch (error: flx::Exception) {
-  println("An error occurred: " + error);
+} catch (error: Exception) {
+  println("An error occurred: " + error.error); // Prints "An error occurred: division by zero encountered"
 }
 ```
+
+Errors raised by the interpreter itself, like the division by zero above, arrive with `code` equal to `0`.
 
 ---
 
@@ -46,13 +46,9 @@ throw expression;
 
 ### Example
 ```flexa
-using flx.std.types;
-
-include namespace flx;
-
 fun divide(a: int, b: int): int {
     if (b == 0) {
-      throw std::Exception{error="Division by zero is not allowed.", code=1};
+      throw Exception{error="Division by zero is not allowed.", code=1};
     }
     return a / b;
 }
@@ -70,6 +66,8 @@ Bare strings can be used to throw exceptions too:
 throw "Generating a default exception.";
 ```
 
+The string becomes the `error` field of an `Exception` whose `code` is `0`. Only an `Exception` or a `string` can be thrown; `throw 42;` is rejected with `expected Exception or string in throw`.
+
 ---
 
 ## Unpacking Exceptions
@@ -81,7 +79,7 @@ You can unpack exceptions into variables to access specific properties or detail
 try {
   throw Exception{error="An error occurred", code=500};
 } catch ([error, code]) {
-  println("Error Code: " + code); // Prints "Error Code: 500"
+  println("Error Code: ", code); // Prints "Error Code: 500"
   println("Error Message: " + error); // Prints "Error Message: An error occurred"
 }
 ```
@@ -128,7 +126,7 @@ try {
    ```flexa
    try {
      risky_operation();
-   } catch (var error) {
+   } catch (error) {
      log_error(error);
    }
    ```

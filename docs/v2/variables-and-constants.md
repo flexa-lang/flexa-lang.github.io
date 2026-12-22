@@ -22,8 +22,8 @@ var variable_name: type = value;
 
 ```flexa
 var age: int = 25;          // Explicitly typed variable
-var name = "Alice";         // Type inferred as string
-var is_active = true;       // Type inferred as bool
+var name = "Alice";         // Inferred: declared as any, holds a string
+var is_active = true;       // Inferred: declared as any, holds a bool
 var price: float = 19.99;   // Explicitly typed variable
 ```
 
@@ -43,7 +43,7 @@ Variables in Flexa have block scope, meaning they are only accessible within the
 
 ## Constants
 
-Constants are used to store data that does not change during the execution of a program. In Flexa, constants are declared using the `const` keyword and must be initialized with a value.
+Constants are used to store data that does not change during the execution of a program. In Flexa, constants are declared using the `const` keyword and should be initialized with a value: a constant declared without a value is accepted, but it can never get one.
 
 ### Syntax
 
@@ -53,7 +53,7 @@ const constant_name: type = value;
 
 - `constant_name`: The name of the constant (must follow Flexa's identifier rules).
 - `type`: The data type of the constant (optional if the type can be inferred).
-- `value`: The value assigned to the constant (required).
+- `value`: The value assigned to the constant (a constant without it can never be read or assigned).
 
 ### Examples
 
@@ -62,6 +62,8 @@ const PI: float = 3.14;     // Explicitly typed constant
 const MAX_USERS = 100;      // Type inferred as int
 const GREETING = "Hello!";  // Type inferred as string
 ```
+
+Assigning to a constant is rejected before the program runs (`cannot assign to const 'PI'`). A constant declared without a value (`const X: int;`) is accepted, but it can never get one: assigning later fails with `cannot assign to const 'X'` and reading it fails with `variable 'X' is undefined`.
 
 ### Constant Scope
 
@@ -118,7 +120,7 @@ var var;        // Reserved keyword
    var max_retries = 3;    // Avoid if the value is fixed
    ```
 
-3. **Initialize Variables**: Always initialize variables when declaring them to avoid undefined behavior.
+3. **Initialize Variables**: A variable declared without a value can be assigned later, but reading it before that is an error (`variable 'count' is undefined`). Initialize variables when declaring them.
    ```flexa
    var count = 0;          // Good
    var count;              // Avoid (uninitialized)

@@ -24,11 +24,10 @@ In this section, we address frequently asked questions (FAQ) and common issues t
 ### 4. **How do I handle errors in Flexa?**
    Use `try-catch` blocks to handle exceptions:
    ```flexa
-   using flx.std.structs;
    try {
      risky_operation();
-   } catch (var error) {
-     println("Error: " + error);
+   } catch (error) {
+     println("Error: " + error.error);
    }
    ```
 
@@ -42,23 +41,23 @@ In this section, we address frequently asked questions (FAQ) and common issues t
 
 ## Common Issues
 
-### 1. **Error: "Variable not found"**
+### 1. **Error: "identifier 'x' was not declared"**
    - **Cause**: The variable is out of scope or not declared.
    - **Solution**: Ensure the variable is declared and accessible in the current scope.
 
-### 2. **Error: "Type mismatch"**
+### 2. **Error: "invalid '=' operation for types 'int' and 'string'"**
    - **Cause**: The value assigned to a variable does not match its declared type.
    - **Solution**: Check the variable's type and ensure the assigned value is compatible.
 
-### 3. **Error: "Division by zero"**
+### 3. **Error: "division by zero encountered"**
    - **Cause**: Attempting to divide a number by zero.
    - **Solution**: Add a check to ensure the divisor is not zero before performing the division.
 
-### 4. **Error: "File not found"**
-   - **Cause**: The file path provided does not exist or is incorrect.
-   - **Solution**: Verify the file path and ensure the file exists.
+### 4. **Error: "file not found"**
+   - **Cause**: A `using` names a library or module file that does not exist, for example `using flx.std.utils;` gives `file not found: '\flx\std\utils.flx'`.
+   - **Solution**: Check the module name and the library path passed with `-l`. Opening a missing file with `flx.core.files` does not raise this error: `is_open(f)` returns `false` instead.
 
-### 5. **Error: "Unexpected token"**
+### 5. **SyntaxError: "expected ..."**
    - **Cause**: A syntax error in the code.
    - **Solution**: Review the code around the reported line for syntax errors.
 
@@ -70,7 +69,7 @@ In this section, we address frequently asked questions (FAQ) and common issues t
 
 ## Troubleshooting Tips
 
-1. **Check the Documentation**: Many issues can be resolved by referring to the [Language Reference](language-reference) or other sections of the documentation.
+1. **Check the Documentation**: Many issues can be resolved by referring to the [Basic Syntax](basic-syntax) or other sections of the documentation.
 2. **Use Debugging Tools**: Print debug messages using `println` to trace the flow of your program and identify issues.
 
 ---
