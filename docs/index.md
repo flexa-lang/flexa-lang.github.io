@@ -1,6 +1,6 @@
-# Docs Content — Flexa v3
+# Docs Content — Flexa v0.3
 
-The Flexa v3 documentation is organized into sections, starting from the basics and progressing to advanced topics:
+The Flexa v0.3 documentation is organized into sections, starting from the basics and progressing to advanced topics:
 
 1. [Introduction](introduction): Learn about Flexa's design philosophy and core concepts.
 2. [Basic Syntax](basic-syntax): Understand modules, imports, comments, and the structure of Flexa programs.
@@ -14,14 +14,14 @@ The Flexa v3 documentation is organized into sections, starting from the basics 
 10. [Error Handling](error-handling): Handle errors with `Exception` subclasses, typed `catch` blocks, and `throw`.
 11. [Built-in Libraries](built-in-libraries): Explore `flx.core.*` and `flx.std.*` libraries included with Flexa.
 12. [Built-in Functions & Prelude](built-in-functions): Learn about `flx.prelude`, `out`/`in`, and `len`.
-13. [Advanced Examples](advanced-examples): See complete Flexa v3 examples in action.
+13. [Advanced Examples](advanced-examples): See complete Flexa v0.3 examples in action.
 14. [FAQ and Common Issues](faq-and-common-issues): Find answers to frequently asked questions.
 15. [Contributing](contributing): Learn how to contribute to the Flexa project.
 
 ---
 
 ### Previous Versions
-- [Flexa v2 Documentation](v2/)
-- [Flexa v1 Documentation](v1/)
+- [Flexa v0.2 Documentation](v0.2/)
+- [Flexa v0.1 Documentation](v0.1/)
 
 Start your journey with Flexa by reading the [Introduction](introduction).

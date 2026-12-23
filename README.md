@@ -1,8 +1,8 @@
 # Flexa Documentation
 
-Welcome to the official documentation of the **Flexa Scripting Language (v3)**! Flexa is a toy scripting language developed for fun.
+Welcome to the official documentation of the **Flexa Scripting Language (v0.3)**! Flexa is a toy scripting language developed for fun.
 
-> Looking for an older version? See [Flexa v2 Documentation](docs/v2/) or [Flexa v1 Documentation](docs/v1/).
+> Looking for an older version? See [Flexa v0.2 Documentation](docs/v0.2/) or [Flexa v0.1 Documentation](docs/v0.1/).
 
 ## Features
 
@@ -14,7 +14,7 @@ Welcome to the official documentation of the **Flexa Scripting Language (v3)**! 
 
 ## Getting Started
 
-1. **Install Flexa**: Build or download the Flexa interpreter from the [official repository](https://github.com/flexa-lang/flexa-new-vm).
+1. **Install Flexa**: Build or download the Flexa interpreter from the [official repository](https://github.com/flexa-lang/flexa-dev).
 2. **Write Your First Program**: Create a `.flx` file and start coding:
 
     ```flexa
@@ -27,13 +27,13 @@ Welcome to the official documentation of the **Flexa Scripting Language (v3)**! 
     Interpreter.exe -w . -m hello_world.flx -l std/src
     ```
 
-4. **Explore the Documentation**: Dive deeper into Flexa v3 by reading the [official documentation](https://flexa-lang.github.io/docs/).
+4. **Explore the Documentation**: Dive deeper into Flexa v0.3 by reading the [official documentation](https://flexa-lang.github.io/docs/).
 
-## Documentation (v3)
+## Documentation (v0.3)
 
-The Flexa v3 documentation is organized into sections, starting from the basics and progressing to advanced topics:
+The Flexa v0.3 documentation is organized into sections, starting from the basics and progressing to advanced topics:
 
-1. [Introduction](https://flexa-lang.github.io/docs/introduction): Design philosophy and core concepts of Flexa v3.
+1. [Introduction](https://flexa-lang.github.io/docs/introduction): Design philosophy and core concepts of Flexa v0.3.
 2. [Basic Syntax](https://flexa-lang.github.io/docs/basic-syntax): Comments, modules (`using`, `as`, `from ... use`, `private`), I/O primitives, and program structure.
 3. [Data Types](https://flexa-lang.github.io/docs/data-types): Primitive types (`bool`, `int`, `float`, `byte`, `char`, `string`), enums, composite types, and type casting.
 4. [Operators](https://flexa-lang.github.io/docs/operators): Arithmetic, comparison, logical, bitwise, assignment, `in`, and the `is` type operator.
@@ -45,11 +45,11 @@ The Flexa v3 documentation is organized into sections, starting from the basics 
 10. [Error Handling](https://flexa-lang.github.io/docs/error-handling): `Exception` hierarchy (`IndexError`, `KeyError`, `ValueError`), `try`/`catch` by type, and `throw`.
 11. [Built-in Libraries](https://flexa-lang.github.io/docs/built-in-libraries): `flx.core.*` native modules and `flx.std.*` standard library classes and utilities.
 12. [Built-in Functions & Prelude](https://flexa-lang.github.io/docs/built-in-functions): `flx.prelude`, `out`/`in` primitives, and `len`.
-13. [Advanced Examples](https://flexa-lang.github.io/docs/advanced-examples): Complete Flexa v3 programs combining modules, classes, interfaces, collections, and exceptions.
+13. [Advanced Examples](https://flexa-lang.github.io/docs/advanced-examples): Complete Flexa v0.3 programs combining modules, classes, interfaces, collections, and exceptions.
 14. [FAQ and Common Issues](https://flexa-lang.github.io/docs/faq-and-common-issues): Answers to frequently asked questions.
 15. [Contributing](https://flexa-lang.github.io/docs/contributing): How to contribute to the Flexa project.
 
-Previous versions: [Flexa v2](https://flexa-lang.github.io/docs/v2/) | [Flexa v1](https://flexa-lang.github.io/docs/v1/).
+Previous versions: [Flexa v0.2](https://flexa-lang.github.io/docs/v0.2/) | [Flexa v0.1](https://flexa-lang.github.io/docs/v0.1/).
 
 ## License
 

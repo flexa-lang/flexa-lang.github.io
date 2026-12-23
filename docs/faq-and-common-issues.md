@@ -4,8 +4,8 @@
 
 ## Frequently Asked Questions (FAQ)
 
-### 1. Where do I find Flexa v2 documentation?
-Flexa v2 documentation is archived at [docs/v2/](v2/), and v1 is at [docs/v1/](v1/).
+### 1. Where do I find Flexa v0.2 documentation?
+Flexa v0.2 documentation is archived at [docs/v0.2/](v0.2/), and v0.1 is at [docs/v0.1/](v0.1/).
 
 ### 2. How do I run a Flexa program?
 ```bash
@@ -14,10 +14,10 @@ Interpreter.exe -w . -m my_program.flx -l std/src
 Running the interpreter without `-w`/`-m` opens the interactive REPL.
 
 ### 3. Why did `namespace` or `flx::` stop working?
-In Flexa v3, every `.flx` file is its own module. Replace `namespace`/`include namespace`/`flx::` with `using`, `using ... as`, or `from ... use`. See [Basic Syntax](basic-syntax).
+In Flexa v0.3, every `.flx` file is its own module. Replace `namespace`/`include namespace`/`flx::` with `using`, `using ... as`, or `from ... use`. See [Basic Syntax](basic-syntax).
 
 ### 4. Where did `readch`, `sleep`, and `system` go?
-In Flexa v3, `readch` is in `flx.core.console`, and `sleep` and `system` are in `flx.core.sys`.
+In Flexa v0.3, `readch` is in `flx.core.console`, and `sleep` and `system` are in `flx.core.sys`.
 
 ### 5. How do I catch specific exceptions?
 `Exception`, `IndexError`, `KeyError`, and `ValueError` are in the prelude (`flx.prelude`, automatically imported):
@@ -32,7 +32,7 @@ try {
 ```
 
 ### 6. Why did `create_list` / `append(list, x)` stop working?
-In Flexa v3, standard library collections (`List`, `Stack`, `Queue`, `Dictionary`, `Hashtable`) and `StopWatch` are classes with methods (`var l = List(); l.append(x);`).
+In Flexa v0.3, standard library collections (`List`, `Stack`, `Queue`, `Dictionary`, `Hashtable`) and `StopWatch` are classes with methods (`var l = List(); l.append(x);`).
 
 ---
 

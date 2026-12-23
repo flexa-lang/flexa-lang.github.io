@@ -1,4 +1,4 @@
-# Docs Content Flexa v2
+# Docs Content Flexa v0.2
 
 The Flexa documentation is organized into sections, starting from the basics and progressing to advanced topics. Here's what you'll find:
 

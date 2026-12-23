@@ -1,6 +1,6 @@
 # Built-in Libraries
 
-Flexa v3 ships with native core modules (`flx.core.*`) and a standard library written in Flexa (`flx.std.*`), plus the automatically imported `flx.prelude`.
+Flexa v0.3 ships with native core modules (`flx.core.*`) and a standard library written in Flexa (`flx.std.*`), plus the automatically imported `flx.prelude`.
 
 ---
 

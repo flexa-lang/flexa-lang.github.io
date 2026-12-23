@@ -1,6 +1,6 @@
 # Operators
 
-This page provides a reference to all operators available in Flexa v3.
+This page provides a reference to all operators available in Flexa v0.3.
 
 ---
 
@@ -103,7 +103,7 @@ var is_vowel = 'a' in "aeiou";      // true
 
 ## Type Checking & Introspection Operators
 
-In Flexa v3, the binary `is` operator replaces the legacy `is_struct`, `is_array`, and `is_any` operators:
+In Flexa v0.3, the binary `is` operator replaces the legacy `is_struct`, `is_array`, and `is_any` operators:
 
 | Operator | Description |
 | -------- | ----------- |

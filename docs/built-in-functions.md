@@ -1,6 +1,6 @@
 # Built-in Functions & Prelude
 
-In Flexa v3, `flx.prelude` is automatically imported into every module (with lower precedence than explicit imports or local declarations).
+In Flexa v0.3, `flx.prelude` is automatically imported into every module (with lower precedence than explicit imports or local declarations).
 
 ---
 
@@ -35,9 +35,9 @@ Always available without `using`:
 
 ---
 
-## Moved to Core Modules in v3
+## Moved to Core Modules in v0.3
 
-Functions that were compiler built-ins in v2 now live in native core modules:
+Functions that were compiler built-ins in v0.2 now live in native core modules:
 
 - **`readch()`** and **`err(text)`**: `using flx.core.console;`
 - **`system(cmd)`** and **`sleep(ms)`**: `using flx.core.sys;`

@@ -1,6 +1,6 @@
 # Advanced Examples
 
-Complete Flexa v3 examples combining modules, classes, interfaces, collections, and typed exception handling.
+Complete Flexa v0.3 examples combining modules, classes, interfaces, collections, and typed exception handling.
 
 ---
 
@@ -55,7 +55,7 @@ using flx.std.collections.dictionary;
 using flx.std.DSL.FML;
 using flx.std.DSL.JSON;
 
-var cfg = fml_parse("host: \"localhost\"; port: 8080; tags: { \"v3\", \"vm\" };");
+var cfg = fml_parse("host: \"localhost\"; port: 8080; tags: { \"v0.3\", \"vm\" };");
 println(json_stringify(cfg));
 
 try {

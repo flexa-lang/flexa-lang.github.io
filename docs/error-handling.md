@@ -1,6 +1,6 @@
 # Error Handling
 
-In Flexa v3, exceptions are **classes** provided by the automatically imported prelude (`flx.prelude`), with typed `try` / `catch` dispatch and `throw`.
+In Flexa v0.3, exceptions are **classes** provided by the automatically imported prelude (`flx.prelude`), with typed `try` / `catch` dispatch and `throw`.
 
 ---
 

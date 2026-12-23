@@ -1,6 +1,6 @@
 # Basic Syntax
 
-In this section, we explore the fundamental syntax of Flexa v3: comments, modules and imports, module visibility, basic I/O, and code blocks.
+In this section, we explore the fundamental syntax of Flexa v0.3: comments, modules and imports, module visibility, basic I/O, and code blocks.
 
 ---
 
@@ -21,7 +21,7 @@ Flexa supports single-line and multi-line comments:
 
 ## Modules and Imports
 
-In Flexa v3, **every `.flx` file is a module** identified by its dot-separated path relative to the workspace or library directory (for example, `flx.std.math` corresponds to `libs/flx/std/math.flx`). The legacy `namespace`, `include`, `exclude`, and `::` syntax from v2 was removed.
+In Flexa v0.3, **every `.flx` file is a module** identified by its dot-separated path relative to the workspace or library directory (for example, `flx.std.math` corresponds to `libs/flx/std/math.flx`). The legacy `namespace`, `include`, `exclude`, and `::` syntax from v0.2 was removed.
 
 ### 1. Import all public names from a module
 ```flexa

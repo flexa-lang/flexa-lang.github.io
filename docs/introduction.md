@@ -1,14 +1,14 @@
-# Introduction to Flexa (v3)
+# Introduction to Flexa (v0.3)
 
 Welcome to the **Flexa Programming Language**! Flexa is a toy programming language developed for fun, interpreted by a bytecode virtual machine written in C++20.
 
-> Looking for the previous version? See the [Flexa v2 Documentation](v2/).
+> Looking for the previous version? See the [Flexa v0.2 Documentation](v0.2/).
 
 ---
 
-## What is Flexa v3?
+## What is Flexa v0.3?
 
-Flexa v3 is a dynamically-typed language with optional checked type annotations, explicit file-based modules, object-oriented programming (classes, single inheritance, visibility blocks, interfaces), and a standard library written in Flexa.
+Flexa v0.3 is a dynamically-typed language with optional checked type annotations, explicit file-based modules, object-oriented programming (classes, single inheritance, visibility blocks, interfaces), and a standard library written in Flexa.
 
 ### Key Features
 - **Explicit and Readable**: Keyword-based syntax where every imported symbol comes from an explicit `using` or `from ... use` statement (no global namespaces).
@@ -21,11 +21,11 @@ Flexa v3 is a dynamically-typed language with optional checked type annotations,
 
 ## Getting Started
 
-1. **Build or Download the Interpreter**: Get the interpreter from the [Flexa repository](https://github.com/flexa-lang/flexa-new-vm).
+1. **Build or Download the Interpreter**: Get the interpreter from the [Flexa repository](https://github.com/flexa-lang/flexa-dev).
 2. **Write Your First Program**: Create a `.flx` file:
 
    ```flexa
-   println("Hello, Flexa v3!");
+   println("Hello, Flexa v0.3!");
    ```
 
 3. **Run Your Program**:

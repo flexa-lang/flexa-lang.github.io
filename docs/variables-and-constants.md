@@ -1,6 +1,6 @@
 # Variables and Constants
 
-Variables and constants store values in Flexa v3. Both follow block scoping and enforce declared types when annotated.
+Variables and constants store values in Flexa v0.3. Both follow block scoping and enforce declared types when annotated.
 
 ---
 

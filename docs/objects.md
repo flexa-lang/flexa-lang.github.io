@@ -1,6 +1,6 @@
 # Objects (Classes & Interfaces)
 
-Flexa v3 supports object-oriented programming with **classes**, **visibility blocks**, **static members**, **single inheritance**, and **interfaces**.
+Flexa v0.3 supports object-oriented programming with **classes**, **visibility blocks**, **static members**, **single inheritance**, and **interfaces**.
 
 ---
 
